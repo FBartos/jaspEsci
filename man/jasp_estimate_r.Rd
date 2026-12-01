@@ -106,8 +106,13 @@ jasp_estimate_r(
   ybreaks = "",
   ylab = "",
   ymax = "",
-  ymin = ""
+  ymin = "",
+  ...
 )
+}
+\arguments{
+\item{...}{options that are not an argument of this function: the options of an older version of the
+analysis, to be used together with `version`. They are upgraded to the options of this version.}
 }
 \description{
 ESCI Correlations: Single Group

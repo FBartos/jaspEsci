@@ -19,6 +19,8 @@
 
 #' ESCI Meta-Anlaysis: Difference in Proportions
 #'
+#' @param ... options that are not an argument of this function: the options of an older version of the
+#'   analysis, to be used together with `version`. They are upgraded to the options of this version.
 jasp_meta_pdiff_two <- function(
           data = NULL,
           version = "1",
@@ -97,9 +99,15 @@ jasp_meta_pdiff_two <- function(
           xbreaks = "",
           xlab = "",
           xmax = "",
-          xmin = "") {
+          xmin = "",
+          ...) {
 
-   options <- mget(names(formals(sys.function())), envir = environment(), inherits = FALSE)
+   options <- mget(setdiff(names(formals(sys.function())), "..."), envir = environment(), inherits = FALSE)
+   options <- c(options, list(...))
+   if (!all(nzchar(names(options))) || anyDuplicated(names(options)))
+      stop("The extra options given to jasp_meta_pdiff_two must be named, each name once.")
+   if (...length() > 0L && missing(version))
+      stop("jasp_meta_pdiff_two has no option ", paste(names(list(...)), collapse = ", "), ". Options of an older version need the `version` they were written for.")
    options[["data"]] <- NULL
    options[["version"]] <- NULL
 
