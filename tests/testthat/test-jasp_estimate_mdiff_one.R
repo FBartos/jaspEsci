@@ -27,12 +27,14 @@ test_that("jasp_estimate_mdiff_one raw data check tables and figures", {
   jaspTools::expect_snapshot_table(results$results$overviewTable, "raw-data-overview")
   jaspTools::expect_snapshot_table(results$results$smdTable, "raw-data-smd")
   jaspTools::expect_snapshot_table(results$results$heTable, "raw-data-he")
-  testthat::expect_snapshot(results$results$mdiffPlot$data)
+  plotResource <- results$results$mdiffPlot$data
+  testthat::expect_match(plotResource, "[.]png$")
+  testthat::expect_true(plotResource %in% names(results$state$figures))
 
   # tests for graphs
   vdiffr::expect_doppelganger(
     "jasp_estimate_mdiff_one_raw_mdiffPlot",
-    results$state$figures[[results$results$mdiffPlot$data]]$obj
+    results$state$figures[[plotResource]]$obj
   )
 
 
