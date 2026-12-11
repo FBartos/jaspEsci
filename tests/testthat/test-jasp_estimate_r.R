@@ -36,9 +36,9 @@ test_that("jasp_estimate_r raw data check tables and figures", {
   results$options <- options
 
   # tests - start testing graphs when they are working from jaspTools
-  testthat::expect_snapshot(results$results$overviewTable$data)
+  jaspTools::expect_snapshot_table(results$results$overviewTable, "raw-data-overview")
   testthat::expect_snapshot(results$results$es_r$data)
-  testthat::expect_snapshot(results$results$regression$data)
+  jaspTools::expect_snapshot_table(results$results$regression, "raw-data-regression")
   testthat::expect_snapshot(results$results$heTable$data)
 
   vdiffr::expect_doppelganger(

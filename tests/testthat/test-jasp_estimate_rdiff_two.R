@@ -30,7 +30,7 @@ test_that("jasp_estimate_rdiff_two raw data check tables and figures", {
   results$options <- options
 
   # tests for graphs and tables
-  testthat::expect_snapshot(results$results$overviewTable$data)
+  jaspTools::expect_snapshot_table(results$results$overviewTable, "raw-data-overview")
   testthat::expect_snapshot(results$results$es_r$data)
   testthat::expect_snapshot(results$results$es_r_difference$data)
   testthat::expect_snapshot(results$results$heTable$data)
