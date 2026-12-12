@@ -33,7 +33,7 @@ test_that("jasp_estimate_pdiff_two raw data check tables and figures", {
   jaspTools::expect_snapshot_table(results$results$overviewTable, "raw-data-overview")
   jaspTools::expect_snapshot_table(results$results$es_proportion_difference, "raw-data-es-proportion-difference")
   jaspTools::expect_snapshot_table(results$results$es_odds_ratio, "raw-data-es-odds-ratio")
-  testthat::expect_snapshot(results$results$es_phi$data)
+  jaspTools::expect_snapshot_table(results$results$es_phi, "raw-data-es-phi")
   jaspTools::expect_snapshot_table(results$results$chi_square, "raw-data-chi-square")
   jaspTools::expect_snapshot_table(results$results$heTable, "raw-data-he")
 
@@ -83,7 +83,7 @@ test_that("jasp_estimate_pdiff_two summary data check tables and figures", {
   jaspTools::expect_snapshot_table(results$results$overviewTable, "summary-data-overview")
   jaspTools::expect_snapshot_table(results$results$es_proportion_difference, "summary-data-es-proportion-difference")
   jaspTools::expect_snapshot_table(results$results$es_odds_ratio, "summary-data-es-odds-ratio")
-  testthat::expect_snapshot(results$results$es_phi$data)
+  jaspTools::expect_snapshot_table(results$results$es_phi, "summary-data-es-phi")
   jaspTools::expect_snapshot_table(results$results$heTable, "summary-data-he")
 
   vdiffr::expect_doppelganger(

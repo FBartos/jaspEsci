@@ -37,7 +37,7 @@ test_that("jasp_estimate_r raw data check tables and figures", {
 
   # tests - start testing graphs when they are working from jaspTools
   jaspTools::expect_snapshot_table(results$results$overviewTable, "raw-data-overview")
-  testthat::expect_snapshot(results$results$es_r$data)
+  jaspTools::expect_snapshot_table(results$results$es_r, "raw-data-es-r")
   jaspTools::expect_snapshot_table(results$results$regression, "raw-data-regression")
   testthat::expect_snapshot(results$results$heTable$data)
 
@@ -80,8 +80,8 @@ test_that("jasp_estimate_r summary data check tables and figures", {
 
   # tests - start testing graphs when they are working from jaspTools
   testthat::expect_snapshot(results$results$overviewTable$data)
-  testthat::expect_snapshot(results$results$es_r$data)
-  testthat::expect_snapshot(results$results$heTable$data)
+  jaspTools::expect_snapshot_table(results$results$es_r, "summary-data-es-r")
+  jaspTools::expect_snapshot_table(results$results$heTable, "summary-data-he")
 
   vdiffr::expect_doppelganger(
     "jasp_estimate_r_summary_mdiffplot",

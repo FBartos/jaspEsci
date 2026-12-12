@@ -26,7 +26,7 @@ test_that("jasp_estimate_mdiff_two raw data check tables and figures", {
   # tests - start testing graphs when they are working from jaspTools
   jaspTools::expect_snapshot_table(results$results$overviewTable, "raw-data-overview")
   jaspTools::expect_snapshot_table(results$results$es_m_differenceTable, "raw-data-es-m-difference")
-  testthat::expect_snapshot(results$results$smdTable$data)
+  jaspTools::expect_snapshot_table(results$results$smdTable, "raw-data-smd")
   jaspTools::expect_snapshot_table(results$results$heTable, "raw-data-he")
 
   vdiffr::expect_doppelganger(
@@ -74,7 +74,7 @@ test_that("jasp_estimate_mdiff_paired summary data check tables and figures", {
   # tests - tables and graphs
   jaspTools::expect_snapshot_table(results$results$overviewTable, "summary-data-overview")
   jaspTools::expect_snapshot_table(results$results$es_m_differenceTable, "summary-data-es-m-difference")
-  testthat::expect_snapshot(results$results$smdTable$data)
+  jaspTools::expect_snapshot_table(results$results$smdTable, "summary-data-smd")
   jaspTools::expect_snapshot_table(results$results$heTable, "summary-data-he")
 
   vdiffr::expect_doppelganger(

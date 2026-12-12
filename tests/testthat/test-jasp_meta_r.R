@@ -29,7 +29,7 @@ test_that("jasp_meta_r check tables and figures", {
   results$options <- options
 
   # tests - tables and graphs
-  testthat::expect_snapshot(results$results$meta_raw_dataTable$data)
+  jaspTools::expect_snapshot_table(results$results$meta_raw_dataTable, "meta-raw-data")
   jaspTools::expect_snapshot_table(results$results$es_metaTable, "es-meta")
   testthat::expect_snapshot(results$results$es_heterogeneityTable$data)
   jaspTools::expect_snapshot_table(results$results$es_meta_differenceTable, "es-meta-difference")
